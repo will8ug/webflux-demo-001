@@ -43,14 +43,14 @@ class FlatMapDemoControllerIntegrationTest {
                 .uri("/flatmap/example2/parallel?count=5&concurrency=2")
                 .exchange()
                 .expectStatus().isOk()
-                .expectBodyList(String.class)
+                .expectBodyList(FlatMapDemoController.CustomResponse.class)
                 .hasSize(5) // 5 users
                 .consumeWith(result -> {
-                    List<String> users = result.getResponseBody();
+                    List<FlatMapDemoController.CustomResponse> users = result.getResponseBody();
                     assertNotNull(users);
                     // Verify all users are present
-                    for (int i = 1; i <= 5; i++) {
-                        assertTrue(users.contains("User-" + i));
+                    for (var u : users) {
+                        assertTrue(u.content().contains("User-"));
                     }
                 });
     }

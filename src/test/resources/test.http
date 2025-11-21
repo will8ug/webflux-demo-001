@@ -3,3 +3,6 @@ GET http://localhost:8080/ping
 
 ###
 GET http://localhost:8080/flatmap/example1/expand
+
+###
+GET http://localhost:8080/flatmap/example2/parallel?count=10&concurrency=3

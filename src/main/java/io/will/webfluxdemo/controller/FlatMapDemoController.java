@@ -1,6 +1,7 @@
 package io.will.webfluxdemo.controller;
 
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -70,20 +71,21 @@ public class FlatMapDemoController {
      * 
      * Key Effect: Enables parallel processing while controlling resource usage
      */
-    @GetMapping(value = "/example2/parallel", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public Flux<String> example2Parallel(
+    @GetMapping(value = "/example2/parallel", produces = MediaType.APPLICATION_NDJSON_VALUE)
+    public Flux<CustomResponse> example2Parallel(
             @RequestParam(defaultValue = "10") int count,
             @RequestParam(defaultValue = "3") int concurrency) {
         
         // Simulate a stream of user IDs
         Flux<Integer> userIds = Flux.range(1, count);
-        
+
         return userIds
-            .flatMap(
-                userId -> fetchUserDetails(userId),  // Transform each ID to async Mono
-                concurrency  // Limit concurrent operations
-            )
-            .doOnNext(user -> System.out.println("Fetched: " + user));
+                .flatMap(
+                        userId -> fetchUserDetails(userId),  // Transform each ID to async Mono
+                        concurrency  // Limit concurrent operations
+                )
+                .doOnNext(user -> System.out.println("Fetched: " + user))
+                .map(CustomResponse::new);
     }
 
     /**
@@ -117,6 +119,8 @@ public class FlatMapDemoController {
             .flatMap(itemId -> getItemDetails(itemId))
             .doOnNext(detail -> System.out.println("Detail: " + detail));
     }
+
+    public record CustomResponse(String content) {}
 
     // Helper methods to simulate async operations
 
