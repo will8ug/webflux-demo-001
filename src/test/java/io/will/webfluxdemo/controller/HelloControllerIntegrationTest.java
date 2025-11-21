@@ -14,7 +14,7 @@ class HelloControllerIntegrationTest {
     @Test
     void testHelloEndpoint_givenValidRequest_whenCallHello_thenReturnHelloMessage() {
         webTestClient.get()
-                .uri("/api/hello")
+                .uri("/hello")
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody(String.class)

@@ -14,7 +14,7 @@ class PingControllerIntegrationTest {
     @Test
     void testPingEndpoint_givenValidRequest_whenCallPing_thenReturnPong() {
         webTestClient.get()
-                .uri("/api/ping")
+                .uri("/ping")
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody(String.class)
