@@ -12,7 +12,7 @@ class PingControllerIntegrationTest {
     private WebTestClient webTestClient;
 
     @Test
-    void testPingEndpoint_givenValidRequest_whenCallPing_thenReturnPong() {
+    void givenValidRequest_whenCallPing_thenReturnPong() {
         webTestClient.get()
                 .uri("/ping")
                 .exchange()

@@ -15,7 +15,7 @@ class ReactiveContextControllerIntegrationTest {
     private WebTestClient webTestClient;
 
     @Test
-    void testContextDemoEndpoint_givenValidRequest_whenCallContextDemo_thenReturnExpectedContextData() {
+    void givenValidRequest_whenCallContextDemo_thenReturnExpectedContextData() {
         webTestClient.get()
                 .uri("/context-demo")
                 .exchange()
@@ -28,7 +28,7 @@ class ReactiveContextControllerIntegrationTest {
     }
 
     @Test
-    void testThreadLocalDemoEndpoint_givenValidRequest_whenCallThreadLocalDemo_thenReturnOk() {
+    void givenValidRequest_whenCallThreadLocalDemo_thenReturnOk() {
         webTestClient.get()
                 .uri("/threadlocal-demo")
                 .exchange()
@@ -41,7 +41,7 @@ class ReactiveContextControllerIntegrationTest {
     }
 
     @Test
-    void testSubscriptionFlowDemoEndpoint_givenValidRequest_whenCallSubscriptionFlowDemo_thenReturnExpectedMessage() {
+    void givenValidRequest_whenCallSubscriptionFlowDemo_thenReturnExpectedMessage() {
         webTestClient.get()
                 .uri("/subscription-flow-demo")
                 .exchange()

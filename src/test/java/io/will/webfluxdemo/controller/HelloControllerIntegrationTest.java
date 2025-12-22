@@ -12,7 +12,7 @@ class HelloControllerIntegrationTest {
     private WebTestClient webTestClient;
 
     @Test
-    void testHelloEndpoint_givenValidRequest_whenCallHello_thenReturnHelloMessage() {
+    void givenValidRequest_whenCallHello_thenReturnHelloMessage() {
         webTestClient.get()
                 .uri("/hello")
                 .exchange()
